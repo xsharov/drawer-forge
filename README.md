@@ -1,6 +1,6 @@
 # Drawer Forge
 
-[Open the editor](https://xsharov.github.io/drawer-forge/) · [Русская версия](https://xsharov.github.io/drawer-forge/ru.html) · [Hugging Face Space](https://huggingface.co/spaces/xsharov/drawer-forge)
+[Open the editor](https://xsharov.github.io/drawer-forge/) · [Русская версия](https://xsharov.github.io/drawer-forge/ru.html)
 
 Design a drawer insert around your tools and the size of your printer. Drag a divider, check the clear dimensions inside each bin, then download a set of STL files that fits your print bed.
 
