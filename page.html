@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Design modular drawer organizers for FDM printing. Drag dividers, preview joints in 3D, and download printable STL files in your browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drawer Forge — 3D printable drawer organizer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#163e39"/><path d="M8 9h20v18H8zM8 21h20M19 9v12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><rect x="21" y="11" width="5" height="8" rx="1" fill="#ff965f"/></svg>Drawer Forge</div>
+  <div class="project"><input id="title" value="My organizer" aria-label="Project name" maxlength="60" autocomplete="off"><button data-act="rename" title="Rename" data-icon="pen"></button></div>
+  <div class="spacer"></div>
+  <a class="lang" href="ru.html" lang="ru" title="Switch to Russian">RU</a>
+  <span id="saved"></span>
+  <button class="open" data-act="open" data-icon="folder" title="Open a JSON project"><span>Open</span></button>
+  <button class="primary" data-act="export" data-icon="download"><span>Export</span><i data-icon="down"></i></button>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</header>
+<main>
+  <aside id="sidebar">
+    <section>
+      <h2>Drawer dimensions<i data-icon="box"></i><button data-act="panel" class="closePanel" title="Close" data-icon="close"></button></h2>
+      <div id="sizeFields"></div>
+      <button id="options" data-act="options" aria-expanded="false" data-icon="settings">Clearance and printing<i data-icon="down"></i></button>
+      <div id="extra" hidden></div>
+      <div id="overall"></div>
+    </section>
+    <section class="presets">
+      <h2>Layout</h2>
+      <div id="templates"></div>
+    </section>
+    <section id="selection"></section>
+    <div class="sidebarFoot"><button data-act="help" data-icon="help">How to use</button><button data-act="keys" data-icon="keyboard" title="Keyboard shortcuts"></button></div>
+  </aside>
+  <div class="workspace">
+    <div id="canvas" tabindex="0" aria-label="Drawer layout"></div>
+    <div class="bar tools">
+      <button data-tool="select" data-icon="cursor" title="Select (V)"><span>Select</span></button>
+      <em></em>
+      <button data-tool="x" data-icon="vertical" title="Split vertically (X)"><span>Vertical</span></button>
+      <button data-tool="y" data-icon="horizontal" title="Split horizontally (Y)"><span>Horizontal</span></button>
+    </div>
+    <div class="bar view">
+      <button data-view="2" title="Top view">2D</button><button data-view="3" title="3D preview">3D</button>
+    </div>
+    <button id="explode" class="bar" data-act="explode" hidden>Explode parts</button>
+    <div class="bar history">
+      <button data-act="undo" data-icon="undo" title="Undo (Ctrl + Z)"></button>
+      <button data-act="redo" data-icon="redo" title="Redo (Ctrl + Shift + Z)"></button>
+    </div>
+    <div class="bar zoom">
+      <button data-act="minus" data-icon="minus" title="Zoom out"></button><button data-act="resetZoom" title="Reset zoom" id="zoomVal">100%</button><button data-act="plus" data-icon="plus" title="Zoom in"></button>
+      <em></em><button data-act="fit" data-icon="fit" title="Fit to view (0)"></button>
+    </div>
+    <div class="hint" id="hint"></div>
+    <button class="mobileSwitch" data-act="panel" data-icon="settings" title="Settings">Settings</button>
+    <div id="toast" role="status" hidden></div>
+  </div>
+</main>
+<dialog id="modal"><div class="modalTitle"><h2></h2><button data-act="close" data-icon="close" title="Close"></button></div><div id="modalBody"></div></dialog>
+<script src="geometry.js"></script>
+<script src="joints.js"></script>
+<script src="model.js"></script>
+<script src="export.js"></script>
+<script src="preview.js"></script>
+<script src="view.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>
